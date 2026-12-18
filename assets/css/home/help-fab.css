@@ -1,5 +1,4 @@
-/*! home/help-fab.css —— 主页右下角「帮助」入口
- *  z-index 20：高于主内容(10)、低于侧边面板(40)，面板打开时会被自然遮住。 */
+
 
 .help-fab {
   position: fixed;
