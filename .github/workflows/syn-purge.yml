@@ -1,0 +1,19 @@
+name: syn-purge
+
+on:
+  schedule:
+    - cron: "15 20 * * *"
+  workflow_dispatch:
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Purge syn expired files
+        run: |
+          curl -sS -X POST "https://cloud01-d0gzdzezx58f76642-1510684745.ap-shanghai.app.tcloudbase.com/synSync" \
+            -H "Content-Type: text/plain;charset=UTF-8" \
+            --data '{"action":"purge","key":"8c38cf38d99d1e059eecd8a009154b27"}' \
+            -o /tmp/purge.json
+          cat /tmp/purge.json
+          grep -q '"ok":true' /tmp/purge.json
