@@ -20,7 +20,7 @@
 <div class="gate" id="gate">
   <div class="modal-box narrow">
     <div class="modal-head"><h3 id="gateTitle">输入同步码</h3></div>
-    <div class="tiny">输入相同的同步码即可进入同一工作区。</div>
+    <div class="tiny">在不同设备输入相同的同步码，即可同步同一工作区。</div>
     <div class="field">
       <label for="gateCode">同步码（4-12 位字母或数字）</label>
       <input id="gateCode" maxlength="12" placeholder="例如 DEMO2026" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -43,7 +43,7 @@
     <button type="button" class="code-chip" id="btnSwitch" title="点击切换同步码" aria-label="切换同步码">
       <span class="code-label">同步码</span><span class="code-val" id="codeChip">----</span><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg>
     </button>
-    <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">本地同步就绪</span></div>
+    <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">正在连接云端…</span></div>
     <div class="spacer"></div>
     <div class="actions">
       <button id="btnTheme" class="theme-toggle" title="切换深色 / 浅色模式" aria-label="切换深色 / 浅色模式"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
@@ -70,7 +70,7 @@
             <button id="btnSnap" title="存为快照">存为快照</button>
             <button id="btnClipClear" class="danger" title="清空剪贴板">清空</button>
           </div>
-          <textarea class="clip" id="clipText" placeholder="在此粘贴文本，内容会自动保存在本机浏览器…"></textarea>
+          <textarea class="clip" id="clipText" placeholder="在此粘贴文本，内容会自动同步到云端，并缓存在本机…"></textarea>
           <div class="tiny">提示：浏览器限制自动读取剪贴板，若「粘贴」无反应，可直接在此按 Ctrl+V / 长按粘贴。</div>
         </div>
       </section>
@@ -136,7 +136,7 @@
 
 <script src="../assets/js/syn/icons.js"></script>
 <script src="../assets/js/syn/office.js"></script>
-<script src="../assets/js/syn/app.js"></script>
+<script src="../assets/js/syn/app.js?v=20261224b"></script>
 
 </body>
 </html>
