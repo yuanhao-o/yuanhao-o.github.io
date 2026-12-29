@@ -19,12 +19,12 @@
 })();
 </script>
 
-<link rel="stylesheet" href="../assets/css/broadcast/base.css?v=20261229b">
-<link rel="stylesheet" href="../assets/css/broadcast/layout.css?v=20261229b">
+<link rel="stylesheet" href="../assets/css/broadcast/base.css?v=20261229c">
+<link rel="stylesheet" href="../assets/css/broadcast/layout.css?v=20261229c">
 <link rel="stylesheet" href="../assets/css/broadcast/guide.css?v=20261229b">
 <link rel="stylesheet" href="../assets/css/broadcast/tips.css?v=20261227b">
 <link rel="stylesheet" href="../assets/css/broadcast/lightbox.css?v=5fcbbebd8fb">
-<link rel="stylesheet" href="../assets/css/broadcast/music.css?v=20261229b">
+<link rel="stylesheet" href="../assets/css/broadcast/music.css?v=20261229c">
 <link rel="stylesheet" href="../assets/css/broadcast/tts-expand.css?v=90bdf43694b">
 </head>
 <body>
@@ -167,7 +167,7 @@
 	  <button class="btn" id="btnTTSCheck" data-tip="检测系统语音包，并查看安装方法"><svg class="icon"><use href="#i-volume"/></svg> 语音包</button>
       <button class="btn scheduler-btn stopped" id="btnToggleScheduler" data-tip="启动即可按照设置进行自动调度广播">
   <svg class="icon"><use href="#i-play"/></svg> 点击启动</button>
-      <button class="btn theme-toggle" id="btnThemeToggle" data-tip="切换夜间 / 白天模式">🌙</button>
+      <button class="btn theme-toggle" id="btnThemeToggle" data-tip="切换夜间 / 白天模式"><svg class="icon" style="font-size:16px;"><use href="#i-moon"/></svg></button>
     </div>
   </div>
 
@@ -202,7 +202,7 @@
         </div>
         <div class="controls">
           <div class="row btns">
-            <button class="btn" id="btnPrev" data-tip="播放列表中的上一项"><svg class="icon"><use href="#i-skip-back"/></svg></button></button>
+            <button class="btn" id="btnPrev" data-tip="播放列表中的上一项"><svg class="icon"><use href="#i-skip-back"/></svg></button>
             <button class="btn primary" id="btnPlayOnce" data-tip="立即播放一次（不进入自动调度）"><svg class="icon"><use href="#i-play"/></svg> 立即播放一次</button>
             <button class="btn" id="btnSkip" data-tip="跳过当前播放项"><svg class="icon"><use href="#i-skip-forward"/></svg></button>
             <button class="btn danger" id="btnStop" data-tip="停止所有播放"><svg class="icon"><use href="#i-stop"/></svg> 停止</button>
@@ -212,7 +212,7 @@
               <span style="font-size:11px;color:var(--text-2);width:36px;">音量</span>
               <input type="range" id="volumeRange" min="0" max="100" value="80" data-tip="拖动调整广播音量">
               <span id="volumeLabel" style="font-size:11px;color:var(--text-2);width:36px;text-align:right;">80%</span>
-              <button class="btn small" id="btnMute" data-tip="静音 / 取消静音">🔊</button>
+              <button class="btn small" id="btnMute" data-tip="静音 / 取消静音"><svg class="icon"><use href="#i-volume"/></svg></button>
             </div>
           </div>
         </div>
@@ -348,7 +348,7 @@
       <div class="header-actions">
         <button class="btn small" id="btnExportLogs" data-tip="将运行日志导出为 txt 文件">导出日志</button>
         <button class="btn small" id="btnClearLogs" data-tip="清空所有运行日志">清空日志</button>
-        <button class="btn small danger" id="btnClearAll" data-tip="⚠️ 清除所有数据（音频/播放列表/日志）">清除全部数据</button>
+        <button class="btn small danger" id="btnClearAll" data-tip="清除所有数据（音频/播放列表/日志）">清除全部数据</button>
       </div>
     </div>
     <div class="card-body">
@@ -520,10 +520,10 @@
       <p>本系统的语音合成功能依赖<b>浏览器调用系统语音引擎</b>。在非 Edge 浏览器（如 Chrome、Firefox、Safari、国产浏览器等）中，您可能遇到以下问题：</p>
 
       <ul>
-        <li>❌ <b>语音下拉框为空</b>，找不到"晓晓"等中文音色</li>
-        <li>❌ TTS 试听时<b>没有声音</b>，或只用英文腔调读中文</li>
-        <li>❌ 朗读卡顿、断断续续，或播报中途突然停止</li>
-        <li>❌ 切换到其他标签页后，广播<b>被浏览器自动暂停</b></li>
+        <li><b>语音下拉框为空</b>，找不到"晓晓"等中文音色</li>
+        <li>TTS 试听时<b>没有声音</b>，或只用英文腔调读中文</li>
+        <li>朗读卡顿、断断续续，或播报中途突然停止</li>
+        <li>切换到其他标签页后，广播<b>被浏览器自动暂停</b></li>
       </ul>
 
       <p><b>推荐直接使用 Microsoft Edge 浏览器打开本系统</b>，无需任何额外安装，且内置"晓晓"等高质量中文语音，稳定可靠。</p>
@@ -553,7 +553,7 @@
         <p style="margin-top:16px;"><b>建议：</b>直接安装并使用 <b>Microsoft Edge 浏览器</b>打开本系统，可跳过所有语音包配置步骤。</p>
       </div>
 
-      <p class="edge-tip-note">💡 <b>建议操作：</b>点击下方"用 Edge 打开"按钮，系统会自动用 Edge 浏览器重新打开本页面。</p>
+      <p class="edge-tip-note"><b>建议操作：</b>点击下方"用 Edge 打开"按钮，系统会自动用 Edge 浏览器重新打开本页面。</p>
     </div>
     <div class="edge-tip-footer">
       <button class="btn" id="edgeTipKnow" type="button">我知道了</button>
@@ -564,15 +564,15 @@
   </div>
 </div>
 
-<script src="../assets/js/broadcast/core.js?v=1f2cb1f0feb"></script>
+<script src="../assets/js/broadcast/core.js?v=20261229c"></script>
 <script src="../assets/js/broadcast/storage.js?v=4f75a272afb"></script>
 <script src="../assets/js/broadcast/tts.js?v=da85830cb9b"></script>
-<script src="../assets/js/broadcast/music.js?v=4d13264968b"></script>
+<script src="../assets/js/broadcast/music.js?v=20261229c"></script>
 <script src="../assets/js/broadcast/scheduler.js?v=39145884d5b"></script>
-<script src="../assets/js/broadcast/ui.js?v=bdc11bd075b"></script>
+<script src="../assets/js/broadcast/ui.js?v=20261229c"></script>
 <script src="../assets/js/broadcast/events.js?v=5badb67b9cb"></script>
 <script src="../assets/js/broadcast/actions.js?v=2272b8297eb"></script>
-<script src="../assets/js/broadcast/boot.js?v=76c65a384cb"></script>
+<script src="../assets/js/broadcast/boot.js?v=20261229c"></script>
 <script src="../assets/js/broadcast/tour.js?v=20261229b"></script>
 <script src="../assets/js/broadcast/info-tip.js?v=70e9d6a78db"></script>
 <script src="../assets/js/broadcast/tts-expand.js?v=20261229b"></script>
