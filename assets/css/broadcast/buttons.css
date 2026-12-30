@@ -1,0 +1,38 @@
+/* 中性按钮（默认描边 / 透明底）：syn 式实心主色 hover。原有彩色填充按钮（primary 渐变、调度、背景音乐、音乐播放等）沿用各自原生 hover，不在此覆盖 */
+.btn:hover{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:none;transform:none}
+.btn:active{background:var(--primary-hover);border-color:var(--primary-hover);color:#fff;box-shadow:none;transform:none}
+.btn.ghost:hover{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:none;transform:none}
+.btn.ghost:active{background:var(--primary-hover);border-color:var(--primary-hover);color:#fff;box-shadow:none;transform:none}
+.btn.danger:hover,.btn.danger:active{background:var(--danger);border-color:var(--danger);color:#fff;box-shadow:none;transform:none}
+/* 彩色填充按钮：hover 还原原样式，仅固定按下态，避免点击瞬间闪色 */
+.btn.primary:active{background:linear-gradient(135deg,#4a6cf0 0,#3b54d9 100%);box-shadow:0 4px 12px rgba(79,108,247,.32),0 2px 4px rgba(79,108,247,.2);color:#fff;border-color:transparent;transform:none}
+.btn.scheduler-btn.stopped:active{background:linear-gradient(135deg,#4a6cf0 0,#3b54d9 100%);box-shadow:0 6px 16px rgba(79,108,247,.45),0 2px 4px rgba(79,108,247,.25);color:#fff;border-color:transparent}
+.btn.scheduler-btn.running:active{background:linear-gradient(135deg,#ea8a06 0,#b45309 100%);box-shadow:0 6px 16px rgba(245,158,11,.5),0 2px 4px rgba(245,158,11,.28);color:#fff;border-color:transparent}
+.btn.music-toggle-btn:active{background:linear-gradient(135deg,#ec4141,#d93a3a);box-shadow:0 4px 14px rgba(236,65,65,.55);color:#fff;transform:scale(1.06);border-color:transparent}
+/* 播放列表“清空” / TTS“重置”：hover 改为清除按钮同款红 */
+#btnClearPlaylist:hover,#btnClearPlaylist:active,#btnTTSReset:hover,#btnTTSReset:active{background:var(--danger);border-color:var(--danger);color:#fff;box-shadow:none;transform:none}
+/* 禁用态不参与 hover */
+.btn[disabled]:hover,.btn[disabled]:active{background:var(--bg-btn);border-color:var(--border);color:var(--text);box-shadow:none;transform:none}
+[data-theme=dark] .btn[disabled]:hover,[data-theme=dark] .btn[disabled]:active{color:var(--text);background:var(--bg-btn)}
+/* 深色模式：实心主色 / 危险色 hover 使用墨色字（与 syn 一致）；彩色填充按钮保持白字 */
+[data-theme=dark] .btn:not(.primary):not(.scheduler-btn):not(.music-toggle-btn):not([disabled]):hover,[data-theme=dark] .btn:not(.primary):not(.scheduler-btn):not(.music-toggle-btn):not([disabled]):active,[data-theme=dark] #btnClearPlaylist:hover,[data-theme=dark] #btnClearPlaylist:active,[data-theme=dark] #btnTTSReset:hover,[data-theme=dark] #btnTTSReset:active{color:#0b1020}
+/* 星期多选 */
+.weekdays label:hover:not(.on){background:var(--primary);border-color:var(--primary);color:#fff}
+[data-theme=dark] .weekdays label:hover:not(.on){color:#0b1020}
+/* 背景音乐面板：白底圆钮 / 菜单 / 列表按钮统一 */
+.music-controls>button:hover,.music-pop-wrap>button:hover,.music-pop-wrap.open>button:hover{background:var(--primary);border-color:var(--primary);color:#fff}
+.music-controls .music-play-btn:active{background:linear-gradient(135deg,#ec4141,#d93a3a);border-color:transparent;color:#fff;box-shadow:0 2px 8px rgba(236,65,65,.4)}
+.music-pop-menu button:hover{background:var(--primary);color:#fff}
+.music-list .music-item button:hover,.music-add-row button:hover{background:var(--primary);border-color:var(--primary);color:#fff}
+.music-list .music-item button[data-action=music-del]:hover{background:var(--danger);border-color:var(--danger);color:#fff}
+.music-add-row button.primary:active{background:linear-gradient(135deg,#ec4141,#d93a3a);color:#fff}
+[data-theme=dark] .music-controls>button:not(.music-play-btn):hover,[data-theme=dark] .music-pop-wrap>button:hover,[data-theme=dark] .music-pop-wrap.open>button:hover,[data-theme=dark] .music-list .music-item button:hover,[data-theme=dark] .music-add-row button:not(.primary):hover,[data-theme=dark] .music-list .music-item button[data-action=music-del]:hover{color:#0b1020}
+[data-theme=dark] .music-pop-menu button:hover{background:var(--primary);border-color:var(--primary);color:#0b1020}
+/* TTS 文本域展开按钮 */
+.tts-expand-btn:hover,.tts-text-wrap.expanded .tts-expand-btn:hover{background:var(--primary);color:#fff}
+.tts-expand-btn:active,.tts-text-wrap.expanded .tts-expand-btn:active{background:var(--primary-hover);color:#fff}
+[data-theme=dark] .tts-expand-btn:hover,[data-theme=dark] .tts-expand-btn:active,[data-theme=dark] .tts-text-wrap.expanded .tts-expand-btn:hover,[data-theme=dark] .tts-text-wrap.expanded .tts-expand-btn:active{color:#0b1020}
+/* 试听进行中：播放列表行按钮切换为暂停图标 + 实心高亮，再次点击停止 */
+.btn.preview-on,.btn.preview-on:hover{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:none;transform:none}
+.btn.preview-on:active{background:var(--primary-hover);border-color:var(--primary-hover);color:#fff}
+[data-theme=dark] .btn.preview-on,[data-theme=dark] .btn.preview-on:hover,[data-theme=dark] .btn.preview-on:active{color:#0b1020}

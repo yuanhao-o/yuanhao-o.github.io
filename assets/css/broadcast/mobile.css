@@ -1,0 +1,207 @@
+/* 广播系统移动端 / 平板适配：仅 <=1024px 生效，桌面布局不变 */
+@media (max-width:1024px){
+  html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+  body{-webkit-text-size-adjust:100%;overscroll-behavior-y:contain}
+
+  .app{display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:900px;margin:0 auto;height:auto;min-height:100vh;min-height:100dvh;padding:8px 8px calc(16px + env(safe-area-inset-bottom));gap:8px}
+  .app>*{min-width:0}
+  .header,.statusbar,.playback,.left-col,.tts-card,.logs-card{grid-column:auto;grid-row:auto}
+  .card{flex-shrink:0}
+
+  /* 顶部栏 */
+  .header{position:relative;flex-wrap:wrap;gap:8px;padding:10px 12px;border-radius:12px}
+  .header h1{flex:1 1 auto;min-width:0;padding-right:44px;gap:6px;font-size:16px;line-height:1.25}
+  .header h1 .badge{padding:2px 8px;font-size:10px;white-space:nowrap}
+  .info-tip-btn{width:26px;height:26px}
+  .info-tip-btn svg{width:20px;height:20px}
+  .header-info{order:3;flex:1 1 100%;gap:0;justify-content:space-between;padding:8px 0 0;border-left:0;border-right:0;border-top:1px solid var(--border-soft)}
+  .header-info .info-block{flex:1;min-width:0;align-items:center}
+  .header-info .info-block .lbl{font-size:10px}
+  .header-info .info-block .val{font-size:19px;min-height:22px;margin-top:0}
+  .header .actions{order:2;flex:1 1 100%;display:flex;flex-wrap:nowrap;gap:6px;align-items:center}
+  .header .actions .btn{flex:1 1 0;min-width:0;width:auto;height:38px;padding:0 6px;gap:4px;font-size:12.5px}
+  .header .actions .btn .icon{display:none}
+  .header .actions .btn.music-toggle-btn{height:38px;padding:0 6px;border-radius:9px}
+  .header .actions .theme-toggle{position:absolute;top:9px;right:10px;flex:none;width:36px!important;height:34px!important;padding:0!important;border-radius:9px!important;font-size:15px!important}
+  .header .actions .theme-toggle .icon{display:inline-block;width:16px;height:16px}
+  .header .actions #cloudSyncBtn{flex:1 1 0;min-width:0;width:auto;height:38px;padding:0 6px;border-radius:9px;font-size:12.5px;justify-content:center;white-space:nowrap}
+
+  /* 状态条 */
+  .statusbar{padding:8px 12px;border-radius:10px;font-size:12px;gap:6px}
+  .statusbar #nowPlayingStatus{max-width:36vw}
+  .statusbar .right{gap:8px}
+
+  /* 通用卡片 */
+  .card{border-radius:12px}
+  .card .card-header{padding:10px 12px;min-height:42px;gap:8px;font-size:13.5px}
+  .card .card-body{padding:10px 12px}
+  .card .card-header .title{gap:6px}
+  .card .card-header .title .count{min-width:22px;padding:1px 7px;font-size:10.5px}
+  .card .card-toolbar{padding:8px 12px;gap:6px}
+
+  /* 播放控制 */
+  .playback .card-header .header-actions{display:none}
+  .now-playing{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .now-playing .info .name{font-size:16px;line-height:1.35}
+  .now-playing .info .meta{margin-top:2px;font-size:11.5px}
+  .now-playing .progress{margin-top:8px}
+  .now-playing .progress .bar{height:7px;border-radius:4px}
+  .now-playing .progress .bar input[type=range]{height:30px}
+  .now-playing .progress .bar input[type=range]::-webkit-slider-thumb{width:16px;height:16px;margin-top:-4.5px}
+  .now-playing .progress .time{margin-top:2px;font-size:11px}
+  .now-playing .controls{min-width:0;width:100%;gap:10px}
+  .now-playing .controls .row{min-width:0}
+  .now-playing .controls .row.btns{display:grid;grid-template-columns:38px minmax(0,1fr) 38px auto;gap:6px;justify-content:stretch}
+  .now-playing .controls .row.btns .btn{height:40px;min-width:0;padding:0 10px;font-size:13px}
+  .now-playing .controls .row.btns #btnPrev,
+  .now-playing .controls .row.btns #btnSkip{width:38px;padding:0}
+  .now-playing .controls .row.btns #btnStop{padding:0 12px}
+  .volume{gap:8px;min-width:0}
+  .volume input[type=range]{height:30px;min-width:0}
+  .volume>span:first-child{width:28px!important;font-size:11px!important}
+  .volume #volumeLabel{width:34px!important;font-size:11px!important}
+  .volume #btnMute{width:34px;height:34px;padding:0;justify-content:center;flex-shrink:0}
+
+  /* 播放列表：表格行改为卡片 */
+  .playlist-card .card-body.no-pad{padding:0}
+  .playlist-card .card-body{max-height:42vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .playlist-card .card-toolbar .btn{flex:1 1 auto;min-height:36px;justify-content:center}
+  #playlistContainer{padding:8px}
+  #playlistContainer>table{display:block;width:100%}
+  #playlistContainer thead{display:none}
+  #playlistContainer>table>tbody{display:flex;flex-direction:column;gap:8px;width:100%}
+  #playlistContainer>table>tbody>tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center;gap:5px 6px;padding:9px 10px;background:var(--card);border:1px solid var(--border-soft);border-radius:10px}
+  #playlistContainer>table>tbody>tr:hover td{background:transparent}
+  #playlistContainer>table>tbody>tr:hover td:first-child{box-shadow:none}
+  #playlistContainer td{padding:0;border:0;background:transparent;min-width:0;font-size:11px}
+  #playlistContainer td:nth-child(1){grid-column:1;grid-row:1;min-width:16px;text-align:center;color:var(--text-3);font-size:11px;font-weight:700}
+  #playlistContainer td:nth-child(2){grid-column:2/4;grid-row:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600}
+  #playlistContainer td:nth-child(3){grid-column:4/5;grid-row:1;justify-self:end}
+  #playlistContainer td:nth-child(4){grid-column:2/3;grid-row:2;white-space:nowrap;color:var(--text-3)}
+  #playlistContainer td:nth-child(5){grid-column:3/4;grid-row:2;white-space:nowrap;color:var(--text-3)}
+  #playlistContainer td:nth-child(6){grid-column:4/5;grid-row:2;justify-self:end}
+  #playlistContainer td:nth-child(6) .pill{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+  #playlistContainer td:nth-child(7){grid-column:5/6;grid-row:1/3;justify-self:end;align-self:center}
+  #playlistContainer td:nth-child(8){grid-column:1/-1;grid-row:3;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-top:2px;padding-top:8px;border-top:1px dashed var(--border-soft)}
+  #playlistContainer td:nth-child(8) .btn{height:30px;padding:0 9px;font-size:11.5px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+  #playlistContainer td:nth-child(8) .btn.ghost{min-width:30px;padding:0 7px}
+  #playlistContainer .pill{padding:2px 7px;font-size:10px}
+
+  /* 音频库 */
+  .audio-card .card-body{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px;overflow:visible}
+  .audio-card .import-area{flex:none;width:100%;max-width:none;flex-direction:row;justify-content:flex-start;gap:10px;padding:9px 10px;margin-bottom:0;border-width:1.5px;border-radius:9px}
+  .audio-card .import-area .btn-import{flex:0 0 auto;max-width:none;padding:8px 14px;font-size:12.5px;line-height:1.25;white-space:nowrap;border-radius:18px}
+  .audio-card .import-area .drop-tip{margin-top:0;text-align:left;font-size:10.5px;line-height:1.45}
+  .audio-card #audioList{flex:none;width:100%;grid-template-columns:1fr;max-height:none;overflow:visible;padding-right:0}
+  .audio-item:last-child:nth-child(odd){grid-column:auto}
+  .audio-actions{position:static;top:auto;bottom:auto;left:auto;right:auto;flex:none;margin-left:4px;gap:5px;opacity:1;transform:none;pointer-events:auto}
+  .audio-item:hover .audio-idx,.audio-item:has(:focus-visible) .audio-idx{opacity:.8}
+  .audio-item:hover .audio-name,.audio-item:has(:focus-visible) .audio-name{opacity:1}
+  .audio-item:hover .eq{opacity:1}
+  .audio-act{width:32px;height:32px}
+
+  /* TTS 编辑 */
+  .tts-card .card-body{padding:10px 12px}
+  .tts-card .card-header .help-inline{font-size:10.5px;white-space:nowrap}
+  .tts-card .form-grid{grid-template-columns:64px minmax(0,1fr);gap:9px 8px}
+  .tts-card .form-grid>label{font-size:12.5px;line-height:1.35}
+  .tts-card .form-grid input[type=text],
+  .tts-card .form-grid input[type=number],
+  .tts-card .form-grid select,
+  .tts-card .form-grid textarea{min-height:38px;padding:8px 10px;font-size:16px;line-height:1.4}
+  .tts-card .form-grid select{text-overflow:ellipsis}
+  .tts-card .form-grid textarea{min-height:92px;padding-right:42px}
+  .tts-card .form-grid input[type=range]{height:28px}
+  .tts-card .form-grid>div>span{font-size:11px!important}
+  .tts-card .tts-expand-btn{top:4px;right:4px;width:30px;height:30px}
+  .tts-card .tts-text-wrap.expanded .tts-expand-btn{top:6px;right:6px}
+  .tts-card .card-toolbar .btn{flex:1 1 0;min-width:0;height:38px;justify-content:center}
+
+  /* 运行日志 */
+  .logs-card .card-header{flex-wrap:wrap;gap:6px}
+  .logs-card .card-header .spacer{display:none}
+  .logs-card .card-header .header-actions{margin-left:auto;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+  .logs-card .header-actions .btn{min-height:28px;padding:0 8px;font-size:11px}
+  .logs-card .card-body{flex:0 0 auto;height:clamp(220px,34vh,300px);padding:0}
+  .logs{font-size:11px;padding:4px 0}
+  .logs .row{grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:6px 12px;align-items:center}
+  .logs .row .time{grid-column:1;grid-row:1;font-size:10px}
+  .logs .row .level{grid-column:2;grid-row:1;justify-self:end;white-space:nowrap}
+  .logs .row>span:last-child{grid-column:1/-1;grid-row:2;font-size:11.5px;line-height:1.45;word-break:break-word}
+
+  /* 弹窗 */
+  .modal{width:calc(100vw - 16px);max-width:620px;max-height:calc(100dvh - 24px);border-radius:14px}
+  .modal-header{padding:13px 14px;font-size:14px}
+  .modal .close{width:36px;height:36px}
+  .modal-body{padding:14px;font-size:13px;overscroll-behavior:contain}
+  .modal-footer{padding:10px 14px;gap:8px;flex-wrap:wrap}
+  .modal-footer .btn{flex:1 1 auto;min-height:40px;justify-content:center;font-size:13px}
+  .modal .form-grid{grid-template-columns:64px minmax(0,1fr);gap:9px 8px}
+  .modal input[type=text],.modal input[type=password],.modal input[type=number],.modal input[type=time],.modal select,.modal textarea{font-size:16px;min-height:38px}
+  .modal .cloud-row{gap:8px;margin:10px 0}
+  .modal .cloud-label{width:72px;font-size:12.5px}
+  .modal .cloud-row input[type=text],.modal .cloud-row input[type=password],.modal .cloud-row select{padding:8px 10px;font-size:16px}
+  .modal .cloud-hint{font-size:11.5px;line-height:1.6}
+  .modal .cloud-row .cloud-hint{margin-left:4px!important}
+  .modal .cloud-store{padding:8px 10px;font-size:12.5px;gap:4px}
+  .modal .range-row{padding:8px;gap:6px}
+  .modal .range-row input[type=time]{flex:1 1 40%;min-width:96px;height:36px;font-size:15px}
+  .modal .weekdays{gap:5px}
+  .modal .weekdays label{min-width:34px;justify-content:center;padding:6px 8px;font-size:12px}
+  .modal .btn.small{min-height:32px}
+
+  /* 系统说明弹层与兼容提示 */
+  .info-pop-card{width:min(360px,calc(100vw - 16px));max-width:calc(100vw - 16px);max-height:78vh;max-height:78dvh}
+  .info-pop-body{font-size:12.5px;padding:12px 14px}
+  .edge-tip-mask{padding:8px}
+  .edge-tip-modal{width:100%;max-width:640px;max-height:calc(100dvh - 16px);border-radius:14px}
+  .edge-tip-header{padding:14px 16px;gap:10px;font-size:15px}
+  .edge-tip-header .tip-icon{width:34px;height:34px}
+  .edge-tip-body{padding:14px 16px;font-size:13px;line-height:1.7}
+  .edge-tip-footer{padding:10px 14px;gap:8px}
+  .edge-tip-footer .btn{flex:1 1 0;min-height:40px;justify-content:center;padding:8px 10px}
+  .tour-tooltip{min-width:0;max-width:min(360px,calc(100vw - 16px));padding:14px 14px 10px}
+  .tour-actions{flex-wrap:wrap;gap:8px}
+  .tour-nav{margin-left:auto}
+
+  /* 背景音乐：底部全宽卡片；首次最小化时贴右下角 */
+  .music-float-card{left:8px!important;right:8px!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:0!important;max-height:calc(100dvh - 16px)!important;height:auto!important;resize:none!important;border-radius:14px}
+  .music-float-card.minimized{left:auto!important;right:8px!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:240px!important;min-width:0!important;max-width:calc(100vw - 16px)!important;height:auto!important;min-height:0!important;max-height:none!important;resize:none!important}
+  .music-float-header{padding:10px 12px;gap:8px;cursor:default}
+  .music-float-title{font-size:13.5px}
+  .music-float-btn{width:30px;height:30px;border-radius:8px}
+  .music-float-btn .icon{width:14px;height:14px}
+  .music-float-body{padding:10px 12px;gap:8px;max-height:calc(100dvh - 72px)}
+  .music-now{padding:7px 10px;font-size:12.5px}
+  .music-controls{gap:8px}
+  .music-controls>button,.music-pop-wrap>button{width:36px;height:36px}
+  .music-controls .music-play-btn{width:42px;height:42px}
+  .music-controls .icon{width:14px;height:14px}
+  .music-pop-menu{min-width:132px}
+  .music-pop-menu button{padding:8px 10px;font-size:12.5px}
+  .music-pop-panel{width:188px;padding:9px 10px}
+  .music-opt-row{font-size:12px}
+  .music-list{max-height:26dvh;min-height:56px}
+  .music-list .music-item{gap:6px;padding:7px 8px;font-size:12.5px}
+  .music-list .music-item button{min-width:30px;height:30px;padding:0 7px;display:inline-flex;align-items:center;justify-content:center}
+  .music-list .empty-list{padding:12px 8px;font-size:11.5px}
+  .music-add-row input,.music-playlist-import input{min-height:38px;padding:8px 10px;font-size:16px}
+  .music-add-row button,.music-playlist-import button{min-height:38px;padding:0 12px;font-size:12.5px}
+  .music-playlist-import,.music-add-row{gap:6px}
+}
+
+@media (max-width:360px){
+  .header .actions .btn{padding:0 3px;font-size:11.5px}
+  .header .actions #cloudSyncBtn{padding:0 3px;font-size:11.5px}
+  .card .card-header{padding:9px 10px}
+  .card .card-body{padding:9px 10px}
+  .tts-card .form-grid{grid-template-columns:58px minmax(0,1fr)}
+  .playlist-card .card-toolbar .btn{padding:0 8px;font-size:12px}
+  .modal .cloud-label{width:64px;font-size:12px}
+  .music-float-body{padding:9px 10px}
+}
+
+/* 触屏设备不显示鼠标悬浮提示，避免点击后提示残留 */
+@media (hover:none),(pointer:coarse){
+  .global-tooltip{display:none!important}
+}

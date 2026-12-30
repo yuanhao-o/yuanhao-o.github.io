@@ -20,12 +20,14 @@
 </script>
 
 <link rel="stylesheet" href="../assets/css/broadcast/base.css?v=20261229c">
-<link rel="stylesheet" href="../assets/css/broadcast/layout.css?v=20261229c">
+<link rel="stylesheet" href="../assets/css/broadcast/layout.css?v=20261230g">
 <link rel="stylesheet" href="../assets/css/broadcast/guide.css?v=20261229b">
-<link rel="stylesheet" href="../assets/css/broadcast/tips.css?v=20261227b">
+<link rel="stylesheet" href="../assets/css/broadcast/tips.css?v=20261230a">
 <link rel="stylesheet" href="../assets/css/broadcast/lightbox.css?v=5fcbbebd8fb">
 <link rel="stylesheet" href="../assets/css/broadcast/music.css?v=20261229c">
 <link rel="stylesheet" href="../assets/css/broadcast/tts-expand.css?v=90bdf43694b">
+<link rel="stylesheet" href="../assets/css/broadcast/mobile.css?v=20261230d">
+<link rel="stylesheet" href="../assets/css/broadcast/buttons.css?v=20261230e">
 </head>
 <body>
 
@@ -160,14 +162,14 @@
       </div>
     </div>
     <div class="actions">
-      <button class="btn music-toggle-btn" id="btnMusicToggle" data-tip="音乐系统（点击打开/关闭播放器）">
+      <button class="btn music-toggle-btn" id="btnMusicToggle">
         <svg class="icon" style="width:18px;height:18px;"><use href="#i-music"/></svg>
         <span>背景音乐</span>
       </button>      
 	  <button class="btn" id="btnTTSCheck" data-tip="检测系统语音包，并查看安装方法"><svg class="icon"><use href="#i-volume"/></svg> 语音包</button>
-      <button class="btn scheduler-btn stopped" id="btnToggleScheduler" data-tip="启动即可按照设置进行自动调度广播">
+      <button class="btn scheduler-btn stopped" id="btnToggleScheduler">
   <svg class="icon"><use href="#i-play"/></svg> 点击启动</button>
-      <button class="btn theme-toggle" id="btnThemeToggle" data-tip="切换夜间 / 白天模式"><svg class="icon" style="font-size:16px;"><use href="#i-moon"/></svg></button>
+      <button class="btn theme-toggle" id="btnThemeToggle"><svg class="icon" style="font-size:16px;"><use href="#i-moon"/></svg></button>
     </div>
   </div>
 
@@ -242,9 +244,9 @@
         </div>
       </div>
       <div class="card-toolbar">
-        <button class="btn primary" id="btnAddAudio" data-tip="从音频库选择文件加入播放列表">添加音频</button>
-        <button class="btn primary" id="btnAddTTS" data-tip="新建一条 TTS 文字转语音播报">新建 TTS(文字转语音)</button>
-        <button class="btn" id="btnClearPlaylist" data-tip="清空整个播放列表（音频库不受影响）">清空</button>
+        <button class="btn primary" id="btnAddAudio">添加音频</button>
+        <button class="btn primary" id="btnAddTTS">新建 TTS(文字转语音)</button>
+        <button class="btn" id="btnClearPlaylist">清空</button>
       </div>
     </div>
 
@@ -255,13 +257,13 @@
           <span>音频库</span>
         </span>
         <span class="spacer"></span>
-        <button class="btn small" id="btnAddAllAudio" data-tip="把音频库所有文件一次性加入播放列表，方便编排广播+音乐">全部加入列表</button>
+        <button class="btn small" id="btnAddAllAudio">全部加入列表</button>
       </div>
       <div class="card-body">
         <label class="import-area" id="audioDrop">
           <input type="file" id="audioFileInput" accept="audio/*" multiple>
-          <button type="button" class="btn primary btn-import" id="btnImportAudioTrigger" data-tip="从本地选择音频文件导入">导入音频</button>
-          <div class="drop-tip">或拖放文件到此处<br>支持 MP3 / WAV / OGG / M4A</div>
+          <button type="button" class="btn primary btn-import" id="btnImportAudioTrigger">导入音频</button>
+          <div class="drop-tip">或拖放文件到此处</div>
         </label>
         <div id="audioList"></div>
       </div>
@@ -332,9 +334,9 @@
       </div>
     </div>
     <div class="card-toolbar">
-      <button class="btn" id="btnTTSTest" data-tip="使用当前设置朗读一次，仅试听不保存"><svg class="icon"><use href="#i-headphones"/></svg> 试听</button>
-      <button class="btn primary" id="btnTTSSave" data-tip="将当前 TTS 保存到播放列表"><svg class="icon"><use href="#i-save"/></svg> 保存</button>
-      <button class="btn" id="btnTTSReset" data-tip="清空 TTS 编辑区，开始新建">重置</button>
+      <button class="btn" id="btnTTSTest"><svg class="icon"><use href="#i-headphones"/></svg> 试听</button>
+      <button class="btn primary" id="btnTTSSave"><svg class="icon"><use href="#i-save"/></svg> 保存</button>
+      <button class="btn" id="btnTTSReset">重置</button>
     </div>
   </div>
 
@@ -347,8 +349,8 @@
       <span class="spacer"></span>
       <div class="header-actions">
         <button class="btn small" id="btnExportLogs" data-tip="将运行日志导出为 txt 文件">导出日志</button>
-        <button class="btn small" id="btnClearLogs" data-tip="清空所有运行日志">清空日志</button>
-        <button class="btn small danger" id="btnClearAll" data-tip="清除所有数据（音频/播放列表/日志）">清除全部数据</button>
+        <button class="btn small" id="btnClearLogs">清空日志</button>
+        <button class="btn small danger" id="btnClearAll">清除全部数据</button>
       </div>
     </div>
     <div class="card-body">
@@ -363,7 +365,7 @@
   <div class="modal">
     <div class="modal-header">
       <span id="modalTitle">标题</span>
-      <button class="close" id="modalClose" data-tip="关闭">×</button>
+      <button class="close" id="modalClose">×</button>
     </div>
     <div class="modal-body" id="modalBody"></div>
     <div class="modal-footer" id="modalFooter"></div>
@@ -562,16 +564,17 @@
   </div>
 </div>
 
-<script src="../assets/js/broadcast/core.js?v=20261230b"></script>
+<script src="../assets/js/broadcast/core.js?v=20261230c"></script>
 <script src="../assets/js/broadcast/storage.js?v=4f75a272afb"></script>
 <script src="../assets/js/broadcast/tts.js?v=da85830cb9b"></script>
-<script src="../assets/js/broadcast/music.js?v=20261230b"></script>
+<script src="../assets/js/broadcast/music.js?v=20261230c"></script>
 <script src="../assets/js/broadcast/scheduler.js?v=39145884d5b"></script>
-<script src="../assets/js/broadcast/ui.js?v=20261229c"></script>
-<script src="../assets/js/broadcast/events.js?v=20261230b"></script>
-<script src="../assets/js/broadcast/actions.js?v=2272b8297eb"></script>
-<script src="../assets/js/broadcast/boot.js?v=20261230a"></script>
-<script src="../assets/js/broadcast/tour.js?v=20261229b"></script>
+<script src="../assets/js/broadcast/ui.js?v=20261230d"></script>
+<script src="../assets/js/broadcast/events.js?v=20261230e"></script>
+<script src="../assets/js/broadcast/actions.js?v=20261230c"></script>
+<script src="../assets/js/broadcast/preview.js?v=20261230b"></script>
+<script src="../assets/js/broadcast/boot.js?v=20261230b"></script>
+<script src="../assets/js/broadcast/tour.js?v=20261230a"></script>
 <script src="../assets/js/broadcast/info-tip.js?v=70e9d6a78db"></script>
 <script src="../assets/js/broadcast/tts-expand.js?v=20261229b"></script>
 <script src="../assets/js/broadcast/cloud.js?v=20261229a"></script>
