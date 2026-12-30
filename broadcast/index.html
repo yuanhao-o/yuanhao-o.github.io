@@ -195,24 +195,24 @@
           <div class="progress">
             <div class="bar">
               <div class="fill progress-fill" id="progressFill" style="width:0%"></div>
-              <input type="range" id="progressRange" min="0" max="1000" value="0" step="1" data-tip="拖动可跳转到指定播放位置" disabled>
+              <input type="range" id="progressRange" min="0" max="1000" value="0" step="1" disabled>
             </div>
             <div class="time"><span id="curTime">00:00</span><span id="totalTime">00:00</span></div>
           </div>
         </div>
         <div class="controls">
           <div class="row btns">
-            <button class="btn" id="btnPrev" data-tip="播放列表中的上一项"><svg class="icon"><use href="#i-skip-back"/></svg></button>
-            <button class="btn primary" id="btnPlayOnce" data-tip="立即播放一次（不进入自动调度）"><svg class="icon"><use href="#i-play"/></svg> 立即播放一次</button>
-            <button class="btn" id="btnSkip" data-tip="跳过当前播放项"><svg class="icon"><use href="#i-skip-forward"/></svg></button>
-            <button class="btn danger" id="btnStop" data-tip="停止所有播放"><svg class="icon"><use href="#i-stop"/></svg> 停止</button>
+            <button class="btn" id="btnPrev"><svg class="icon"><use href="#i-skip-back"/></svg></button>
+            <button class="btn primary" id="btnPlayOnce"><svg class="icon"><use href="#i-play"/></svg> 立即播放一次</button>
+            <button class="btn" id="btnSkip"><svg class="icon"><use href="#i-skip-forward"/></svg></button>
+            <button class="btn danger" id="btnStop"><svg class="icon"><use href="#i-stop"/></svg> 停止</button>
           </div>
           <div class="row">
             <div style="flex:1" class="volume">
               <span style="font-size:11px;color:var(--text-2);width:36px;">音量</span>
-              <input type="range" id="volumeRange" min="0" max="100" value="80" data-tip="拖动调整广播音量">
+              <input type="range" id="volumeRange" min="0" max="100" value="80">
               <span id="volumeLabel" style="font-size:11px;color:var(--text-2);width:36px;text-align:right;">80%</span>
-              <button class="btn small" id="btnMute" data-tip="静音 / 取消静音"><svg class="icon"><use href="#i-volume"/></svg></button>
+              <button class="btn small" id="btnMute"><svg class="icon"><use href="#i-volume"/></svg></button>
             </div>
           </div>
         </div>
@@ -375,10 +375,10 @@
     <svg class="icon"><use href="#i-music"/></svg>
     <span class="music-float-title">背景音乐</span>
     <span class="music-float-spacer"></span>
-    <button class="music-float-btn" id="btnMusicMinimize" data-tip="最小化">
+    <button class="music-float-btn" id="btnMusicMinimize">
       <svg class="icon"><use href="#i-minimize"/></svg>
     </button>
-    <button class="music-float-btn" id="btnMusicClose" data-tip="关闭">
+    <button class="music-float-btn" id="btnMusicClose">
       <svg class="icon"><use href="#i-x"/></svg>
     </button>
   </div>
@@ -387,7 +387,7 @@
 
     <div class="music-progress-bar">
       <div class="music-progress-fill" id="musicProgressFill"></div>
-      <input type="range" id="musicProgressRange" min="0" max="1000" value="0" step="1" data-tip="点击/拖动跳转播放位置">
+      <input type="range" id="musicProgressRange" min="0" max="1000" value="0" step="1">
     </div>
     <div class="music-time">
       <span id="musicCurTime">00:00</span>
@@ -396,13 +396,13 @@
 
     
     <div class="music-controls">
-      <button id="btnMusicPrev" data-tip="上一首"><svg class="icon"><use href="#i-skip-back"/></svg></button>
-      <button id="btnMusicPlayPause" class="music-play-btn" data-tip="播放 / 暂停"><svg class="icon"><use href="#i-play"/></svg></button>
-      <button id="btnMusicNext" data-tip="下一首"><svg class="icon"><use href="#i-skip-forward"/></svg></button>
+      <button id="btnMusicPrev"><svg class="icon"><use href="#i-skip-back"/></svg></button>
+      <button id="btnMusicPlayPause" class="music-play-btn"><svg class="icon"><use href="#i-play"/></svg></button>
+      <button id="btnMusicNext"><svg class="icon"><use href="#i-skip-forward"/></svg></button>
 
       
       <div class="music-pop-wrap" id="musicModeWrap">
-        <button id="btnMusicMode" data-tip="播放模式：列表循环" aria-haspopup="true">
+        <button id="btnMusicMode" aria-haspopup="true">
           <svg class="icon"><use href="#i-repeat"/></svg>
         </button>
         <div class="music-pop-menu" id="musicModeMenu" role="menu">
@@ -423,7 +423,7 @@
 
       
       <div class="music-pop-wrap" id="musicVolWrap">
-        <button id="btnMusicVolume" data-tip="音量" aria-haspopup="true">
+        <button id="btnMusicVolume" aria-haspopup="true">
           <svg class="icon"><use href="#i-volume"/></svg>
         </button>
         <div class="music-pop-panel" id="musicVolPanel">
@@ -433,11 +433,11 @@
       </div>
     </div>
 
-    <div class="music-opt-row" data-tip="开启后，播放广播时自动暂停音乐"><span>广播时自动暂停</span>
+    <div class="music-opt-row"><span>广播时自动暂停</span>
       <label class="switch"><input type="checkbox" id="musicAutoPause" checked><span class="slider"></span></label>
     </div>
 	
-	<div class="music-opt-row" data-tip="开启后，每段广播后会播放一首音乐作为间奏；音乐播完自动继续下一段广播。此时设置的「循环间隔」暂不生效"><span>广播与音乐交替播放</span>
+	<div class="music-opt-row"><span>广播与音乐交替播放</span>
 	  <label class="switch"><input type="checkbox" id="musicInterleave"><span class="slider"></span></label>
 </div>
 
@@ -458,8 +458,6 @@
     </div>
   </div>
 
-  <div class="music-toast-container" id="musicToastContainer"></div>
-  <div class="music-tooltip" id="musicTooltip"></div>
 </div>
 
 <div class="info-pop-mask" id="infoPopMask">
@@ -564,15 +562,15 @@
   </div>
 </div>
 
-<script src="../assets/js/broadcast/core.js?v=20261229c"></script>
+<script src="../assets/js/broadcast/core.js?v=20261230b"></script>
 <script src="../assets/js/broadcast/storage.js?v=4f75a272afb"></script>
 <script src="../assets/js/broadcast/tts.js?v=da85830cb9b"></script>
-<script src="../assets/js/broadcast/music.js?v=20261229c"></script>
+<script src="../assets/js/broadcast/music.js?v=20261230b"></script>
 <script src="../assets/js/broadcast/scheduler.js?v=39145884d5b"></script>
 <script src="../assets/js/broadcast/ui.js?v=20261229c"></script>
-<script src="../assets/js/broadcast/events.js?v=5badb67b9cb"></script>
+<script src="../assets/js/broadcast/events.js?v=20261230b"></script>
 <script src="../assets/js/broadcast/actions.js?v=2272b8297eb"></script>
-<script src="../assets/js/broadcast/boot.js?v=20261229c"></script>
+<script src="../assets/js/broadcast/boot.js?v=20261230a"></script>
 <script src="../assets/js/broadcast/tour.js?v=20261229b"></script>
 <script src="../assets/js/broadcast/info-tip.js?v=70e9d6a78db"></script>
 <script src="../assets/js/broadcast/tts-expand.js?v=20261229b"></script>
