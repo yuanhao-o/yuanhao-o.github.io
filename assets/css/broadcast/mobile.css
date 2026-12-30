@@ -95,9 +95,8 @@
   .audio-card #audioList{flex:none;width:100%;grid-template-columns:1fr;max-height:none;overflow:visible;padding-right:0}
   .audio-item:last-child:nth-child(odd){grid-column:auto}
   .audio-actions{position:static;top:auto;bottom:auto;left:auto;right:auto;flex:none;margin-left:4px;gap:5px;opacity:1;transform:none;pointer-events:auto}
-  .audio-item:hover .audio-idx,.audio-item:has(:focus-visible) .audio-idx{opacity:.8}
-  .audio-item:hover .audio-name,.audio-item:has(:focus-visible) .audio-name{opacity:1}
-  .audio-item:hover .eq{opacity:1}
+  .audio-item:has(:focus-visible) .audio-idx{opacity:.8}
+  .audio-item:has(:focus-visible) .audio-name{opacity:1}
   .audio-act{width:32px;height:32px}
 
   /* TTS 编辑 */
