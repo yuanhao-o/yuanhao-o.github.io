@@ -68,4 +68,47 @@
 
   wrap('openPanel');
   wrap('closePanel');
+
+  var toastEl = document.getElementById('toast');
+  var toastMq = window.matchMedia('(max-width:720px), (max-height:520px) and (orientation:landscape)');
+
+  function dockLayoutTop() {
+    var el = dock, top = 0;
+    while (el && el !== document.body) {
+      top += el.offsetTop;
+      el = el.offsetParent;
+    }
+    return top;
+  }
+
+  function placeToast(snap) {
+    if (!toastEl) return;
+    if (!toastMq.matches) { toastEl.style.bottom = ''; return; }
+    if (!dock.offsetHeight) return;
+    var bottom = Math.round(window.innerHeight - dockLayoutTop() + 12);
+    if (bottom < 16) bottom = 16;
+    if (snap) {
+      var tr = toastEl.style.transition;
+      toastEl.style.transition = 'none';
+      toastEl.style.bottom = bottom + 'px';
+      void toastEl.offsetWidth;
+      toastEl.style.transition = tr;
+    } else {
+      toastEl.style.bottom = bottom + 'px';
+    }
+  }
+
+  if (toastEl && typeof window.showToast === 'function') {
+    var rawShowToast = window.showToast;
+    window.showToast = function () {
+      placeToast(true);
+      return rawShowToast.apply(this, arguments);
+    };
+    new MutationObserver(function () { placeToast(false); })
+      .observe(app, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', function () { placeToast(false); });
+    window.addEventListener('orientationchange', function () {
+      setTimeout(function () { placeToast(false); }, 120);
+    });
+  }
 })();

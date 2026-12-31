@@ -5,23 +5,20 @@
 .btn.ghost:active{background:var(--primary-hover);border-color:var(--primary-hover);color:#fff;box-shadow:none;transform:none}
 .btn.danger:hover,.btn.danger:active{background:var(--danger);border-color:var(--danger);color:#fff;box-shadow:none;transform:none}
 /* 彩色填充按钮：hover 还原原样式，仅固定按下态，避免点击瞬间闪色 */
-.btn.primary:active{background:linear-gradient(135deg,#4a6cf0 0,#3b54d9 100%);box-shadow:0 4px 12px rgba(79,108,247,.32),0 2px 4px rgba(79,108,247,.2);color:#fff;border-color:transparent;transform:none}
-.btn.scheduler-btn.stopped:active{background:linear-gradient(135deg,#4a6cf0 0,#3b54d9 100%);box-shadow:0 6px 16px rgba(79,108,247,.45),0 2px 4px rgba(79,108,247,.25);color:#fff;border-color:transparent}
-.btn.scheduler-btn.running:active{background:linear-gradient(135deg,#ea8a06 0,#b45309 100%);box-shadow:0 6px 16px rgba(245,158,11,.5),0 2px 4px rgba(245,158,11,.28);color:#fff;border-color:transparent}
-.btn.music-toggle-btn:active{background:linear-gradient(135deg,#ec4141,#d93a3a);box-shadow:0 4px 14px rgba(236,65,65,.55);color:#fff;transform:scale(1.06);border-color:transparent}
+.btn.primary:active{background:linear-gradient(135deg,#4a6cf0 0,#3b54d9 100%);box-shadow:none;color:#fff;border-color:transparent;transform:none}
 /* 播放列表“清空” / TTS“重置”：hover 改为清除按钮同款红 */
 #btnClearPlaylist:hover,#btnClearPlaylist:active,#btnTTSReset:hover,#btnTTSReset:active{background:var(--danger);border-color:var(--danger);color:#fff;box-shadow:none;transform:none}
 /* 禁用态不参与 hover */
 .btn[disabled]:hover,.btn[disabled]:active{background:var(--bg-btn);border-color:var(--border);color:var(--text);box-shadow:none;transform:none}
 [data-theme=dark] .btn[disabled]:hover,[data-theme=dark] .btn[disabled]:active{color:var(--text);background:var(--bg-btn)}
 /* 深色模式：实心主色 / 危险色 hover 使用墨色字（与 syn 一致）；彩色填充按钮保持白字 */
-[data-theme=dark] .btn:not(.primary):not(.scheduler-btn):not(.music-toggle-btn):not([disabled]):hover,[data-theme=dark] .btn:not(.primary):not(.scheduler-btn):not(.music-toggle-btn):not([disabled]):active,[data-theme=dark] #btnClearPlaylist:hover,[data-theme=dark] #btnClearPlaylist:active,[data-theme=dark] #btnTTSReset:hover,[data-theme=dark] #btnTTSReset:active{color:#0b1020}
+[data-theme=dark] .btn:not(.primary):not(.scheduler-btn):not(.music-toggle-btn):not(.theme-toggle):not(#btnTTSCheck):not(#cloudSyncBtn):not([disabled]):hover,[data-theme=dark] .btn:not(.primary):not(.scheduler-btn):not(.music-toggle-btn):not(.theme-toggle):not(#btnTTSCheck):not(#cloudSyncBtn):not([disabled]):active,[data-theme=dark] #btnClearPlaylist:hover,[data-theme=dark] #btnClearPlaylist:active,[data-theme=dark] #btnTTSReset:hover,[data-theme=dark] #btnTTSReset:active{color:#0b1020}
 /* 星期多选 */
 .weekdays label:hover:not(.on){background:var(--primary);border-color:var(--primary);color:#fff}
 [data-theme=dark] .weekdays label:hover:not(.on){color:#0b1020}
 /* 背景音乐面板：白底圆钮 / 菜单 / 列表按钮统一 */
 .music-controls>button:hover,.music-pop-wrap>button:hover,.music-pop-wrap.open>button:hover{background:var(--primary);border-color:var(--primary);color:#fff}
-.music-controls .music-play-btn:active{background:linear-gradient(135deg,#ec4141,#d93a3a);border-color:transparent;color:#fff;box-shadow:0 2px 8px rgba(236,65,65,.4)}
+.music-controls .music-play-btn:active{background:linear-gradient(135deg,#ec4141,#d93a3a);border-color:transparent;color:#fff;box-shadow:none}
 .music-pop-menu button:hover{background:var(--primary);color:#fff}
 .music-list .music-item button:hover,.music-add-row button:hover{background:var(--primary);border-color:var(--primary);color:#fff}
 .music-list .music-item button[data-action=music-del]:hover{background:var(--danger);border-color:var(--danger);color:#fff}
@@ -36,3 +33,64 @@
 .btn.preview-on,.btn.preview-on:hover{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:none;transform:none}
 .btn.preview-on:active{background:var(--primary-hover);border-color:var(--primary-hover);color:#fff}
 [data-theme=dark] .btn.preview-on,[data-theme=dark] .btn.preview-on:hover,[data-theme=dark] .btn.preview-on:active{color:#0b1020}
+
+/* ===== 顶部操作区：胶囊按钮体系（无描边 / 深灰底常规 / 墨黑反色主操作与开启态） ===== */
+.header .actions .btn{height:34px;min-width:0;padding:0 16px;border:0;border-radius:999px;background:var(--cap-chip);color:var(--cap-chip-text);box-shadow:none;font-size:12.5px;font-weight:500;letter-spacing:0;gap:6px;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
+.header .actions .btn:hover{background:var(--cap-chip-hover);color:var(--text);border:0;box-shadow:none;transform:none}
+.header .actions .btn:active{background:var(--cap-chip-press);color:var(--text);border:0;box-shadow:none;transform:none}
+.header .actions .btn:focus-visible{outline:2px solid var(--cap-ink);outline-offset:2px}
+.header .actions .btn.music-toggle-btn,.header .actions .btn.music-toggle-btn.active{width:34px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.header .actions .music-toggle-btn .icon{display:inline-block;width:17px;height:17px}
+.music-eq{display:none;width:34px;height:34px;align-items:center;justify-content:center;gap:2.5px;flex:none}
+.header .actions .music-toggle-btn.playing .icon{display:none}
+.header .actions .music-toggle-btn.playing .music-eq{display:flex}
+.music-eq i{display:block;width:3px;height:16px;border-radius:2px;background:#DD001B;transform-origin:center;animation:music-eq-bounce .8s ease-in-out infinite}
+[data-theme=dark] .music-eq i{background:#f87171}
+.music-eq i:nth-child(1){height:10px;animation-delay:-.55s;animation-duration:.78s}
+.music-eq i:nth-child(2){height:15px;animation-delay:-.18s;animation-duration:.62s}
+.music-eq i:nth-child(3){height:12px;animation-delay:-.68s;animation-duration:.74s}
+.music-eq i:nth-child(4){height:14px;animation-delay:-.34s;animation-duration:.86s}
+@keyframes music-eq-bounce{0%,100%{transform:scaleY(.32)}50%{transform:scaleY(1)}}
+.header .actions .btn.tts-toggle{width:34px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.header .actions .btn.theme-toggle{width:34px;height:34px;padding:0!important;font-size:14px!important}
+.header .actions .theme-toggle .icon{display:inline-block;width:15px;height:15px}
+.header .actions .tts-toggle .icon{display:inline-block;width:15px;height:15px}
+.header .actions .btn.scheduler-btn{font-weight:500;letter-spacing:0}
+.header .actions .btn.scheduler-btn.stopped{background:#10b981;color:#fff;border:0;box-shadow:none}
+.header .actions .btn.scheduler-btn.stopped:hover,.header .actions .btn.scheduler-btn.stopped:active{background:#0e9f6e;color:#fff}
+[data-theme=dark] .header .actions .btn.scheduler-btn.stopped{background:#34d399;color:#04231a}
+[data-theme=dark] .header .actions .btn.scheduler-btn.stopped:hover,[data-theme=dark] .header .actions .btn.scheduler-btn.stopped:active{background:#2bc48c;color:#04231a}
+.header .actions .btn.scheduler-btn.running{background:#e3403e;color:#fff;border:0;box-shadow:none}
+.header .actions .btn.scheduler-btn.running:hover,.header .actions .btn.scheduler-btn.running:active{background:#cc3836;color:#fff}
+.header .actions #cloudSyncBtn{width:34px;height:34px;min-width:0;padding:0;gap:0;border-radius:999px;display:inline-flex;align-items:center;justify-content:center}
+.header .actions #cloudSyncBtn .icon{display:inline-block;width:13px;height:13px}
+.sync-qr-pop{position:fixed;left:0;top:0;z-index:2600;pointer-events:none;opacity:0;transition:opacity .16s ease;will-change:transform}
+.sync-qr-pop.show{opacity:1}
+.sync-qr-pop-in{width:138px;padding:7px;border-radius:16px;background:#fff;border:1px solid rgba(15,23,42,.08);box-shadow:0 12px 32px rgba(15,23,42,.18);will-change:transform;transform-origin:50% 0}
+.sync-qr-pop img{display:block;width:100%;height:auto;border-radius:10px;user-select:none;-webkit-user-drag:none}
+@media (max-width:1024px){
+  .header .actions{gap:6px}
+  .header .actions .btn{flex:1 1 0;min-width:0;width:auto;height:32px;padding:0 6px;gap:4px;font-size:12px;border-radius:999px}
+  .header .actions .btn .icon{display:none}
+  .header .actions .theme-toggle{position:absolute;top:9px;right:10px;flex:none;width:32px!important;height:32px!important;padding:0!important;border-radius:999px!important;font-size:14px!important}
+  .header .actions .theme-toggle .icon{display:inline-block;width:15px;height:15px}
+  .header .actions .tts-toggle{flex:none;width:32px!important;height:32px!important;padding:0!important;border-radius:999px!important;font-size:14px!important}
+  .header .actions .tts-toggle .icon{display:inline-block;width:15px;height:15px}
+  .header .actions .music-toggle-btn{flex:none;width:32px!important;height:32px!important;padding:0!important;border-radius:999px!important}
+  .header .actions .music-toggle-btn .icon{display:inline-block;width:17px;height:17px}
+  .music-eq{width:32px;height:32px;gap:2px}
+  .music-eq i{width:3px}
+  .header .actions #cloudSyncBtn{flex:none;width:32px;height:32px;min-width:0;padding:0;gap:0}
+  .header .actions #cloudSyncBtn .icon{display:inline-block;width:13px;height:13px}
+}
+@media (max-width:360px){
+  .header .actions .btn{padding:0 3px;font-size:11.5px}
+}
+@media (hover:none),(pointer:coarse){
+  .header .actions .btn:hover{background:var(--cap-chip);color:var(--cap-chip-text)}
+  .header .actions .btn:active{background:var(--cap-chip-press);color:var(--text)}
+}
+@media (hover:hover){
+  .header .actions .btn.music-toggle-btn:not(.playing):hover,.header .actions .btn.music-toggle-btn:not(.playing):active{background:#e3403e;color:#fff}
+  .header .actions #cloudSyncBtn:hover,.header .actions #cloudSyncBtn:active{background:#1eb341;color:#fff}
+}

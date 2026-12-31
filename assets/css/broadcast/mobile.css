@@ -7,24 +7,22 @@
   .app>*{min-width:0}
   .header,.statusbar,.playback,.left-col,.tts-card,.logs-card{grid-column:auto;grid-row:auto}
   .card{flex-shrink:0}
+  .playback{order:3}
+  .left-col{order:4}
+  .tts-card{order:5;min-width:0}
+  .logs-card{order:6}
 
   /* 顶部栏 */
   .header{position:relative;flex-wrap:wrap;gap:8px;padding:10px 12px;border-radius:12px}
   .header h1{flex:1 1 auto;min-width:0;padding-right:44px;gap:6px;font-size:16px;line-height:1.25}
-  .header h1 .badge{padding:2px 8px;font-size:10px;white-space:nowrap}
-  .info-tip-btn{width:26px;height:26px}
-  .info-tip-btn svg{width:20px;height:20px}
+  .header h1 .badge{height:22px;padding:0 8px;font-size:10.5px;white-space:nowrap}
+  .info-tip-btn{width:34px;height:34px}
+  .info-tip-btn svg{width:17px;height:17px}
   .header-info{order:3;flex:1 1 100%;gap:0;justify-content:space-between;padding:8px 0 0;border-left:0;border-right:0;border-top:1px solid var(--border-soft)}
   .header-info .info-block{flex:1;min-width:0;align-items:center}
   .header-info .info-block .lbl{font-size:10px}
   .header-info .info-block .val{font-size:19px;min-height:22px;margin-top:0}
   .header .actions{order:2;flex:1 1 100%;display:flex;flex-wrap:nowrap;gap:6px;align-items:center}
-  .header .actions .btn{flex:1 1 0;min-width:0;width:auto;height:38px;padding:0 6px;gap:4px;font-size:12.5px}
-  .header .actions .btn .icon{display:none}
-  .header .actions .btn.music-toggle-btn{height:38px;padding:0 6px;border-radius:9px}
-  .header .actions .theme-toggle{position:absolute;top:9px;right:10px;flex:none;width:36px!important;height:34px!important;padding:0!important;border-radius:9px!important;font-size:15px!important}
-  .header .actions .theme-toggle .icon{display:inline-block;width:16px;height:16px}
-  .header .actions #cloudSyncBtn{flex:1 1 0;min-width:0;width:auto;height:38px;padding:0 6px;border-radius:9px;font-size:12.5px;justify-content:center;white-space:nowrap}
 
   /* 状态条 */
   .statusbar{padding:8px 12px;border-radius:10px;font-size:12px;gap:6px}
@@ -40,27 +38,22 @@
   .card .card-toolbar{padding:8px 12px;gap:6px}
 
   /* 播放控制 */
-  .playback .card-header .header-actions{display:none}
   .now-playing{display:flex;flex-direction:column;align-items:stretch;gap:12px}
-  .now-playing .info .name{font-size:16px;line-height:1.35}
-  .now-playing .info .meta{margin-top:2px;font-size:11.5px}
-  .now-playing .progress{margin-top:8px}
-  .now-playing .progress .bar{height:7px;border-radius:4px}
-  .now-playing .progress .bar input[type=range]{height:30px}
-  .now-playing .progress .bar input[type=range]::-webkit-slider-thumb{width:16px;height:16px;margin-top:-4.5px}
-  .now-playing .progress .time{margin-top:2px;font-size:11px}
-  .now-playing .controls{min-width:0;width:100%;gap:10px}
-  .now-playing .controls .row{min-width:0}
-  .now-playing .controls .row.btns{display:grid;grid-template-columns:38px minmax(0,1fr) 38px auto;gap:6px;justify-content:stretch}
-  .now-playing .controls .row.btns .btn{height:40px;min-width:0;padding:0 10px;font-size:13px}
-  .now-playing .controls .row.btns #btnPrev,
-  .now-playing .controls .row.btns #btnSkip{width:38px;padding:0}
-  .now-playing .controls .row.btns #btnStop{padding:0 12px}
-  .volume{gap:8px;min-width:0}
-  .volume input[type=range]{height:30px;min-width:0}
-  .volume>span:first-child{width:28px!important;font-size:11px!important}
-  .volume #volumeLabel{width:34px!important;font-size:11px!important}
-  .volume #btnMute{width:34px;height:34px;padding:0;justify-content:center;flex-shrink:0}
+
+  .now-playing .name-row{flex-wrap:wrap;gap:6px 10px}
+
+  .now-playing .info .name{flex:0 0 100%;font-size:16px;line-height:22px}
+
+  .now-playing .tbtns{width:100%;gap:5px}
+
+  .playback-split{display:flex;flex-direction:column}
+  .next-pane{border-left:0;border-top:1px solid var(--border-soft);padding:9px 12px 10px}
+  .next-pane .next-list,.next-pane .next-empty{min-height:0}
+  .next-pane .next-empty{padding:8px}
+
+  .volwrap .vval{top:calc(100% + 4px);bottom:auto;transform:translate(-50%,-3px)}
+  .volwrap:has(.voltrack:hover) .vval,.volwrap.adjusting .vval,.volwrap:has(.vslider:active) .vval,.volwrap:has(.vslider:focus-visible) .vval{transform:translate(-50%,0)}
+
 
   /* 播放列表：表格行改为卡片 */
   .playlist-card .card-body.no-pad{padding:0}
@@ -86,6 +79,18 @@
   #playlistContainer td:nth-child(8) .btn{height:30px;padding:0 9px;font-size:11.5px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
   #playlistContainer td:nth-child(8) .btn.ghost{min-width:30px;padding:0 7px}
   #playlistContainer .pill{padding:2px 7px;font-size:10px}
+  #playlistContainer table th:nth-child(n+3),#playlistContainer table td:nth-child(n+3){text-align:left}
+
+  #playlistContainer table td,#playlistContainer table th{padding:0}
+
+  #playlistContainer table td.c-name{line-height:1.4}
+
+  #playlistContainer .cc{display:inline-flex;height:auto;line-height:1.4;justify-content:flex-start}
+
+  #playlistContainer td:nth-child(3) .cc,#playlistContainer td:nth-child(6) .cc{justify-content:flex-end}
+
+  #playlistContainer td.row-actions{justify-content:flex-end}
+
 
   /* 音频库 */
   .audio-card .card-body{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px;overflow:visible}
@@ -135,6 +140,9 @@
   .modal-body{padding:14px;font-size:13px;overscroll-behavior:contain}
   .modal-footer{padding:10px 14px;gap:8px;flex-wrap:wrap}
   .modal-footer .btn{flex:1 1 auto;min-height:40px;justify-content:center;font-size:13px}
+  .modal:has(.cloud-store) .modal-footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .modal:has(.cloud-store) .modal-footer .btn{min-height:42px;padding:0 8px}
+  .modal:has(.cloud-store) .modal-footer .btn.primary{grid-column:1/-1}
   .modal .form-grid{grid-template-columns:64px minmax(0,1fr);gap:9px 8px}
   .modal input[type=text],.modal input[type=password],.modal input[type=number],.modal input[type=time],.modal select,.modal textarea{font-size:16px;min-height:38px}
   .modal .cloud-row{gap:8px;margin:10px 0}
@@ -190,8 +198,6 @@
 }
 
 @media (max-width:360px){
-  .header .actions .btn{padding:0 3px;font-size:11.5px}
-  .header .actions #cloudSyncBtn{padding:0 3px;font-size:11.5px}
   .card .card-header{padding:9px 10px}
   .card .card-body{padding:9px 10px}
   .tts-card .form-grid{grid-template-columns:58px minmax(0,1fr)}
@@ -203,4 +209,6 @@
 /* 触屏设备不显示鼠标悬浮提示，避免点击后提示残留 */
 @media (hover:none),(pointer:coarse){
   .global-tooltip{display:none!important}
+
+  .volwrap .voltrack{width:58px!important;opacity:1!important;margin-left:7px!important}
 }
